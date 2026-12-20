@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1280,initial-scale=1">
+<title>Dawnlight Courier</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<div id="game">
+  <canvas id="scene" width="1280" height="800"></canvas>
+
+  <div id="hud" class="hidden">
+    <div id="topleft">
+      <canvas id="hori" width="150" height="150"></canvas>
+      <canvas id="altdial" width="150" height="150"></canvas>
+    </div>
+    <div id="topcenter">
+      <div id="compass"><div id="compassStrip"></div><div id="compassNeedle"></div></div>
+      <div id="hdg">000</div>
+    </div>
+    <div id="topright">
+      <div class="row"><span>ALT</span><b id="alt">0</b><i>ft</i></div>
+      <div class="row"><span>SPD</span><b id="spd">0</b><i>kt</i></div>
+      <div class="row"><span>V/S</span><b id="vs">0</b></div>
+    </div>
+    <div id="bottomleft">
+      <div class="row"><span>RINGS</span><b id="rings">0/10</b></div>
+      <div class="row"><span>SCORE</span><b id="score">0</b></div>
+      <div class="row"><span>TIME</span><b id="time">0:00</b></div>
+    </div>
+    <div id="bottomright">
+      <canvas id="map" width="180" height="180"></canvas>
+    </div>
+    <div id="throttleWrap"><div id="thrFill"></div><span id="thrLabel">THR 0%</span></div>
+    <div id="nav"><div id="arrow"></div><div id="dist">0 m</div></div>
+    <div id="muteTag" class="hidden">MUTED</div>
+    <div id="stallTag" class="hidden">STALL</div>
+  </div>
+
+  <div id="panel" class="panel hidden">
+    <h1 id="panelTitle">Dawnlight Courier</h1>
+    <div id="panelBody"></div>
+    <button id="panelBtn">Start</button>
+  </div>
+
+  <div id="pause" class="panel hidden"><h1>Paused</h1><p>P / Esc to resume &middot; R to restart &middot; M to mute</p></div>
+</div>
+<script type="module" src="./src/game.js"></script>
+</body>
+</html>

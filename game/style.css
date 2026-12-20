@@ -1,0 +1,55 @@
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:100%;height:100%;overflow:hidden;background:#1a1030}
+body{font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;color:#ffe9c4;-webkit-user-select:none;user-select:none}
+#game{position:relative;width:1280px;height:800px;margin:0 auto}
+#scene{position:absolute;inset:0;display:block;cursor:crosshair}
+.hidden{display:none!important}
+
+/* ---------- HUD ---------- */
+#hud{position:absolute;inset:0;pointer-events:none;z-index:10}
+#hud>*{pointer-events:none}
+
+#topleft{position:absolute;top:10px;left:10px;display:flex;flex-direction:column;gap:8px}
+#hori,#altdial{background:rgba(20,12,40,.55);border:1px solid rgba(255,220,150,.4);border-radius:50%;box-shadow:0 0 12px rgba(255,140,60,.25)}
+
+#topcenter{position:absolute;top:10px;left:50%;transform:translateX(-50%);text-align:center}
+#compass{position:relative;width:360px;height:40px;overflow:hidden;background:rgba(20,12,40,.55);border:1px solid rgba(255,220,150,.4);border-radius:8px}
+#compassStrip{position:absolute;top:0;left:0;height:100%;white-space:nowrap;font:11px/40px monospace;color:#ffe9c4}
+#compassNeedle{position:absolute;top:0;left:50%;width:2px;height:100%;background:#ff8c3c;box-shadow:0 0 6px #ff8c3c}
+#hdg{margin-top:4px;font:bold 22px monospace;color:#ffd88a;text-shadow:0 0 8px rgba(255,140,60,.6)}
+
+#topright{position:absolute;top:10px;right:10px;text-align:right;display:flex;flex-direction:column;gap:6px}
+.row{background:rgba(20,12,40,.55);border:1px solid rgba(255,220,150,.35);border-radius:6px;padding:4px 10px;font:12px monospace;color:#c9b38a}
+.row span{display:inline-block;min-width:44px;color:#a88f6a;letter-spacing:1px}
+.row b{font-size:20px;color:#ffe9c4;margin:0 2px;text-shadow:0 0 6px rgba(255,140,60,.5)}
+.row i{font-style:normal;color:#a88f6a}
+
+#bottomleft{position:absolute;bottom:10px;left:10px;display:flex;flex-direction:column;gap:6px}
+
+#bottomright{position:absolute;bottom:10px;right:10px}
+#map{background:rgba(20,12,40,.55);border:1px solid rgba(255,220,150,.4);border-radius:8px}
+
+#throttleWrap{position:absolute;right:220px;bottom:18px;width:130px;height:14px;background:rgba(20,12,40,.55);border:1px solid rgba(255,220,150,.35);border-radius:7px;overflow:hidden}
+#thrFill{height:100%;width:0;background:linear-gradient(90deg,#ff8c3c,#ffd88a)}
+#thrLabel{position:absolute;top:16px;left:0;width:100%;text-align:center;font:10px monospace;color:#c9b38a}
+
+#nav{position:absolute;top:50%;left:50%;width:0;height:0}
+#arrow{position:absolute;left:210px;top:-14px;font-size:26px;color:#7dffb0;text-shadow:0 0 10px #2eff8c;transform-origin:0 14px}
+#dist{position:absolute;left:190px;top:-40px;width:100px;text-align:center;font:bold 13px monospace;color:#b8ffd8;text-shadow:0 0 8px rgba(46,255,140,.6)}
+
+#muteTag{position:absolute;top:200px;right:20px;font:bold 16px monospace;color:#ffd88a;background:rgba(20,12,40,.6);padding:6px 12px;border-radius:6px}
+#stallTag{position:absolute;top:120px;left:50%;transform:translateX(-50%);font:bold 26px monospace;color:#ff6b6b;text-shadow:0 0 12px #ff3b3b}
+
+/* ---------- Panels ---------- */
+.panel{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:20;pointer-events:auto;width:560px;background:rgba(24,14,48,.88);border:1px solid rgba(255,200,130,.45);border-radius:16px;box-shadow:0 8px 40px rgba(0,0,0,.5),0 0 30px rgba(255,140,60,.15);padding:34px 40px;text-align:center}
+.panel h1{font-size:42px;letter-spacing:2px;color:#ffd88a;text-shadow:0 0 18px rgba(255,160,70,.7);margin-bottom:18px}
+.panel p{font-size:14px;line-height:1.6;color:#e8d5b0;margin-bottom:8px}
+.panel .k{display:inline-block;min-width:26px;background:rgba(255,220,150,.14);border:1px solid rgba(255,220,150,.35);border-radius:4px;padding:0 6px;font:12px monospace;color:#ffd88a}
+.panel .grade{font-size:64px;font-weight:bold;color:#ffd88a;text-shadow:0 0 20px rgba(255,160,70,.8)}
+.panel .stat{font:15px monospace;color:#e8d5b0}
+.panel .stat b{color:#ffe9c4;font-size:18px}
+#panelBtn{display:block;margin:22px auto 0;padding:12px 34px;font:bold 20px system-ui;letter-spacing:2px;color:#2a1500;background:linear-gradient(180deg,#ffd88a,#ff9a3c);border:none;border-radius:30px;cursor:pointer;box-shadow:0 4px 14px rgba(255,140,60,.5)}
+#panelBtn:hover{filter:brightness(1.1)}
+#panelBtn:active{transform:translateY(1px)}
+#pause{pointer-events:auto}
+#pause h1{font-size:34px}
